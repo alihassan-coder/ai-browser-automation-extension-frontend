@@ -1,0 +1,19 @@
+{
+  "name": "ai-browser-agent",
+  "version": "2.0.0",
+  "description": "Chrome extension UI and browser executor for the backend-driven AI browser agent",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@crxjs/vite-plugin": "^2.0.0-beta.28",
+    "@types/chrome": "^0.0.287",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  }
+}

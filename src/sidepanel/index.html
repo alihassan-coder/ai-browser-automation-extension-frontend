@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Browser Agent</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-title">
+        <div class="logo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z" />
+            <path d="M12 12c-4 0-8 2-8 5v3h16v-3c0-3-4-5-8-5z" />
+          </svg>
+        </div>
+        <span>AI Browser Agent</span>
+      </div>
+      <div class="header-actions">
+        <button id="settingsBtn" class="icon-btn hidden" title="Open settings" aria-label="Open settings">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1.1V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-.4-1.1 1.7 1.7 0 0 0-1-.6 1.7 1.7 0 0 0-1.87.34l-.06.06A2 2 0 0 1 3.44 17l.06-.06A1.7 1.7 0 0 0 4 15a1.7 1.7 0 0 0-.6-1 1.7 1.7 0 0 0-1.1-.4H2.2a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.1-.4 1.7 1.7 0 0 0 .6-1 1.7 1.7 0 0 0-.34-1.87L3.6 6.23A2 2 0 1 1 6.43 3.4l.06.06A1.7 1.7 0 0 0 8.4 4a1.7 1.7 0 0 0 1-.6 1.7 1.7 0 0 0 .4-1.1V2.2a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 .4 1.1 1.7 1.7 0 0 0 1 .6 1.7 1.7 0 0 0 1.87-.34l.06-.06A2 2 0 1 1 20.96 6l-.06.06A1.7 1.7 0 0 0 20 8a1.7 1.7 0 0 0 .6 1 1.7 1.7 0 0 0 1.1.4h.1a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.1.4 1.7 1.7 0 0 0-.6 1Z"></path>
+          </svg>
+        </button>
+        <div id="userBadge" class="user-badge hidden">
+          <span id="userName"></span>
+          <button id="logoutBtn" class="ghost-btn" title="Log out">Log out</button>
+        </div>
+        <button id="clearBtn" class="icon-btn hidden" title="New conversation">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <section id="authView" class="auth-shell">
+      <div class="auth-card">
+        <div class="auth-copy">
+          <p class="eyebrow">Secure access</p>
+          <h1>Sign in to your workspace</h1>
+          <p class="auth-text">Authenticate with your backend account before using the agent panel. Your session token is stored only in extension storage on this device.</p>
+        </div>
+
+        <div class="auth-tabs" role="tablist" aria-label="Authentication tabs">
+          <button id="loginTabBtn" class="auth-tab active" type="button">Login</button>
+          <button id="signupTabBtn" class="auth-tab" type="button">Sign up</button>
+        </div>
+
+        <form id="loginForm" class="auth-form">
+          <label class="field">
+            <span>Email</span>
+            <input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com" required />
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+          </label>
+          <button id="loginSubmitBtn" class="primary auth-submit" type="submit">Login</button>
+        </form>
+
+        <form id="signupForm" class="auth-form hidden">
+          <label class="field">
+            <span>Full name</span>
+            <input id="signupName" type="text" autocomplete="name" placeholder="Your full name" required />
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <input id="signupEmail" type="email" autocomplete="email" placeholder="you@example.com" required />
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input id="signupPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters" required />
+          </label>
+          <button id="signupSubmitBtn" class="primary auth-submit" type="submit">Create account</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="appView" class="app-shell hidden">
+      <main id="timeline" class="timeline">
+        <div id="welcome" class="welcome">
+          <h2>What should I do?</h2>
+          <p>I can see and control the current tab. Try:</p>
+          <div class="chips">
+            <button class="chip" data-prompt="Summarize this page in 5 bullets.">Summarize this page</button>
+            <button class="chip" data-prompt="Find the search box and search for 'LangChain agents'.">Search for LangChain agents</button>
+            <button class="chip" data-prompt="Scroll down and describe what's in the main content area.">Scroll and describe</button>
+            <button class="chip" data-prompt="List all buttons and links I can click on this page.">List interactive elements</button>
+          </div>
+        </div>
+      </main>
+
+      <footer class="input-bar">
+        <div class="status"><span id="statusDot" class="dot"></span><span id="statusText">Log in to continue</span></div>
+        <div class="input-row">
+          <textarea id="input" rows="1" placeholder="Tell me what to do on this page..."></textarea>
+          <button id="sendBtn" class="send" title="Send">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>
+          </button>
+          <button id="stopBtn" class="stop hidden" title="Stop">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+          </button>
+        </div>
+      </footer>
+    </section>
+  </div>
+
+  <div id="settingsPanel" class="settings-overlay hidden">
+    <button id="settingsBackdrop" class="settings-backdrop" type="button" aria-label="Close settings"></button>
+    <section class="settings-sheet" aria-label="Settings">
+      <header class="settings-header">
+        <div>
+          <p class="eyebrow">Workspace settings</p>
+          <h2>Profile and website access</h2>
+        </div>
+        <button id="settingsCloseBtn" class="icon-btn" type="button" aria-label="Close settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </header>
+
+      <div class="settings-tabs" role="tablist" aria-label="Settings tabs">
+        <button id="profileTabBtn" class="settings-tab active" type="button">Personal profile</button>
+        <button id="credentialsTabBtn" class="settings-tab" type="button">Website credentials</button>
+      </div>
+
+      <div class="settings-body">
+        <section id="profilePanel" class="settings-section">
+          <div class="panel-intro">
+            <h3>Profile details</h3>
+            <p>Save the personal information the agent can reuse for sign-up forms, shipping details, or checkout flows.</p>
+          </div>
+          <div id="profileFeedback" class="feedback-banner hidden" role="status" aria-live="polite"></div>
+          <form id="profileForm" class="settings-form profile-grid">
+            <label class="field">
+              <span>Full name</span>
+              <input id="profileFullName" type="text" autocomplete="name" placeholder="Ali Hassan" />
+            </label>
+            <label class="field">
+              <span>First name</span>
+              <input id="profileFirstName" type="text" autocomplete="given-name" placeholder="Ali" />
+            </label>
+            <label class="field">
+              <span>Last name</span>
+              <input id="profileLastName" type="text" autocomplete="family-name" placeholder="Hassan" />
+            </label>
+            <label class="field">
+              <span>Email</span>
+              <input id="profileEmail" type="email" autocomplete="email" placeholder="you@example.com" />
+            </label>
+            <label class="field">
+              <span>Phone</span>
+              <input id="profilePhone" type="tel" autocomplete="tel" placeholder="+92 300 0000000" />
+            </label>
+            <label class="field">
+              <span>Company</span>
+              <input id="profileCompany" type="text" autocomplete="organization" placeholder="Your company" />
+            </label>
+            <label class="field">
+              <span>Job title</span>
+              <input id="profileJobTitle" type="text" autocomplete="organization-title" placeholder="Founder" />
+            </label>
+            <label class="field">
+              <span>Country</span>
+              <input id="profileCountry" type="text" autocomplete="country-name" placeholder="Pakistan" />
+            </label>
+            <label class="field">
+              <span>City</span>
+              <input id="profileCity" type="text" autocomplete="address-level2" placeholder="Karachi" />
+            </label>
+            <label class="field">
+              <span>Address line 1</span>
+              <input id="profileAddressLine1" type="text" autocomplete="address-line1" placeholder="Street and house number" />
+            </label>
+            <label class="field">
+              <span>Address line 2</span>
+              <input id="profileAddressLine2" type="text" autocomplete="address-line2" placeholder="Apartment, suite, etc." />
+            </label>
+            <label class="field">
+              <span>Postal code</span>
+              <input id="profilePostalCode" type="text" autocomplete="postal-code" placeholder="74000" />
+            </label>
+            <label class="field field-wide">
+              <span>Notes</span>
+              <textarea id="profileNotes" rows="4" placeholder="Extra context the agent can use for forms or profiles."></textarea>
+            </label>
+            <div class="settings-actions field-wide">
+              <button id="profileSaveBtn" class="primary" type="submit">Save profile</button>
+            </div>
+          </form>
+        </section>
+
+        <section id="credentialsPanel" class="settings-section hidden">
+          <div class="panel-intro">
+            <h3>Website credentials</h3>
+            <p>Store login details for websites like Facebook, Instagram, X, LinkedIn, GitHub, and custom sites. The agent uses them only when you explicitly ask it to log in.</p>
+          </div>
+          <div id="credentialFeedback" class="feedback-banner hidden" role="status" aria-live="polite"></div>
+
+          <form id="credentialForm" class="settings-form credential-form">
+            <div class="credential-form-head">
+              <div>
+                <h4 id="credentialTitle">Save a website credential</h4>
+                <p id="credentialHint">The agent can use these details only when you explicitly ask it to log in.</p>
+              </div>
+              <div id="selectedProviderBadge" class="selected-provider-badge">
+                <span id="selectedProviderIcon" class="selected-provider-icon"></span>
+                <div class="selected-provider-copy">
+                  <strong id="selectedProviderName">Facebook</strong>
+                  <span id="selectedProviderMeta">Prebuilt provider</span>
+                </div>
+              </div>
+            </div>
+
+            <label class="field">
+              <span>Provider</span>
+              <select id="credentialProvider" required></select>
+            </label>
+            <label class="field">
+              <span>Custom provider label</span>
+              <input id="credentialProviderLabel" type="text" placeholder="Example: Upwork client portal" />
+            </label>
+            <label class="field">
+              <span>Website URL</span>
+              <input id="credentialSiteUrl" type="url" placeholder="https://facebook.com" required />
+            </label>
+            <label class="field">
+              <span>Login URL</span>
+              <input id="credentialLoginUrl" type="url" placeholder="https://facebook.com/login" />
+            </label>
+            <label class="field">
+              <span>Email or username</span>
+              <input id="credentialUsername" type="text" autocomplete="username" placeholder="you@example.com" required />
+            </label>
+            <label class="field">
+              <span>Password</span>
+              <div class="password-field">
+                <input id="credentialPassword" type="password" autocomplete="current-password" placeholder="Enter password" required />
+                <button id="toggleCredentialPasswordBtn" class="password-toggle" type="button" aria-label="Show password" aria-pressed="false">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </button>
+              </div>
+            </label>
+            <label class="field field-wide">
+              <span>Notes</span>
+              <textarea id="credentialNotes" rows="3" placeholder="Optional notes for this login."></textarea>
+            </label>
+            <label class="field field-wide">
+              <span>Two-factor notes</span>
+              <textarea id="credentialTwoFactorNotes" rows="3" placeholder="Optional 2FA reminders or recovery details."></textarea>
+            </label>
+            <label class="toggle-field field-wide">
+              <input id="credentialIsActive" type="checkbox" checked />
+              <span>Credential is active and available to the agent</span>
+            </label>
+            <div class="settings-actions field-wide">
+              <button id="credentialSaveBtn" class="primary" type="submit">Save credential</button>
+              <button id="credentialCancelBtn" class="secondary-btn" type="button">Reset form</button>
+            </div>
+          </form>
+
+          <div class="credential-list-shell">
+            <div class="section-heading">
+              <h4>Saved website credentials</h4>
+              <p>These are the website logins currently available to the agent.</p>
+            </div>
+            <div id="credentialsEmpty" class="empty-state">
+              <div class="empty-state-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="11" width="16" height="9" rx="2"></rect>
+                  <path d="M8 11V8a4 4 0 0 1 8 0v3"></path>
+                </svg>
+              </div>
+              <div>
+                <strong>No saved credentials yet</strong>
+                <p>Add your first website login above to let the agent reuse it later.</p>
+              </div>
+            </div>
+            <div id="credentialsList" class="credentials-list"></div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </div>
+
+  <div id="imageViewer" class="image-viewer hidden">
+    <button id="imageViewerBackdrop" class="image-viewer-backdrop" type="button" aria-label="Close image viewer"></button>
+    <div class="image-viewer-panel">
+      <button id="imageViewerClose" class="image-viewer-close" type="button" aria-label="Close image viewer">&times;</button>
+      <img id="imageViewerImage" class="image-viewer-image" alt="Screenshot preview" />
+    </div>
+  </div>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
